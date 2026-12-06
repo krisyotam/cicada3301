@@ -10,7 +10,7 @@ import os
 import itertools
 from tqdm import tqdm
 import string
-import requests
+import pq_requests as requests
 import tempfile
 import gzip
 import shutil

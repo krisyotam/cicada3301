@@ -35,4 +35,13 @@ if [ -f "$iso_file" ]; then
   exit 0;
 fi
 
-wget -O "$iso_file" "$iso_url"
+# curl's OpenSSL backend exposes a supported group allowlist. Other backends
+# are not assumed to enforce --curves, even if they support TLS 1.3.
+if ! curl_version=$(CURL_SSL_BACKEND=openssl curl --disable --version) || [[ "$curl_version" != *OpenSSL/* ]]; then
+  echo "ISO download requires curl with an OpenSSL backend supporting X25519MLKEM768." >&2
+  exit 1
+fi
+
+CURL_SSL_BACKEND=openssl curl --disable --fail --location --proto '=https' --proto-redir '=https' \
+  --tlsv1.3 --tls-max 1.3 --curves X25519MLKEM768 \
+  --output "$iso_file" "$iso_url"

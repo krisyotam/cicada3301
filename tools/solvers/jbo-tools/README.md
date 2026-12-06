@@ -5,6 +5,13 @@ Cicada 3301 Python utilities for decryption and research purposes.
 ## Installation
 Requires Python3, preferrably on Linux or macOS but Windows should work as well.
 
+The OEIS and Pastebin download experiments require Python 3.15+ with
+`SSLContext.set_groups()` and an OpenSSL build supporting `X25519MLKEM768`.
+They require verified TLS 1.3 with that hybrid group, including HTTPS proxies,
+and reject HTTP redirects before connecting. Older runtimes and incompatible
+peers fail without a classical retry. Offline experiments retain their existing
+runtime requirements.
+
 ```shell
 python3 -m pip install -r ./requirements.txt
 ./main.py

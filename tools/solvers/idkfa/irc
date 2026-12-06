@@ -12,6 +12,7 @@ const Pastebin  = require('./lib/pastebin');
 const Shift     = require('./lib/shift');
 const Source    = require('./lib/source');
 const Stats     = require('./lib/stats');
+const TLS       = require('./lib/tls-policy');
 const Util      = require('./lib/util');
 
 (() =>
@@ -143,7 +144,7 @@ const Util      = require('./lib/util');
     };
 
     // Spawn bot
-    const bot = new NodeIRC.Client(Config.irc.server, Config.irc.nick, Config.irc.options);
+    const bot = new NodeIRC.Client(Config.irc.server, Config.irc.nick, TLS.ircOptions(Config.irc.server, Config.irc.options));
 
     // Add 'join' listener
     bot.addListener('join', (channel, nick) => { if (nick === Config.irc.nick) bot.say(channel, `Options: https://github.com/rtkd/idkfa`); });
@@ -189,5 +190,6 @@ const Util      = require('./lib/util');
 
     // Add listener for errors so we don't crash
     bot.addListener('error', () => null);
+    bot.addListener('netError', error => console.error('IRC TLS/network connection failed:', error.code || 'CONNECTION_ERROR'));
 
 })();

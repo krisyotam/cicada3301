@@ -1,6 +1,6 @@
 
 const Config    = require('../config');
-const Pastebin  = require('pastebin-js');
+const Pastebin  = require('./secure-pastebin');
 
 const PB = (() =>
 {
@@ -14,7 +14,7 @@ const PB = (() =>
      * @param      {function}  fnCB       The callback function
      * @return     {<type>}  { description_of_the_return_value }
      */
-    const paste = (strText, strHeader, fnCB) => API.createPaste(strText, strHeader, Config.pastebin.paste.format, Config.pastebin.paste.privacy, Config.pastebin.paste.duration).then(data => fnCB(data)).fail(err => fnCB(err));
+    const paste = (strText, strHeader, fnCB) => API.createPaste(strText, strHeader, Config.pastebin.paste.format, Config.pastebin.paste.privacy, Config.pastebin.paste.duration).then(data => fnCB(data)).catch(err => fnCB(err));
 
     return { paste };
 
